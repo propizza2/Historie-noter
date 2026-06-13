@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Nicklas' historienoter – søg i emner, årstal, personer og begreber."
+  />
+  <title>Nicklas' historienoter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Gå til toppen">
+        <span class="brand-icon">N</span>
+        <span>
+          <strong>Nicklas' historienoter</strong>
+          <small>HHX · Overblik, begreber og eksamensnoter</small>
+        </span>
+      </a>
+
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Skift tema">
+        <span aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Historie samlet ét sted</p>
+        <h1>Find dine noter uden at rode i 40 dokumenter.</h1>
+        <p class="hero-text">
+          Søg efter emner, personer, årstal eller begreber. Del siden direkte med andre.
+        </p>
+
+        <div class="search-wrap">
+          <label class="sr-only" for="searchInput">Søg i noter</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Søg fx 'Rousseau', '1914' eller 'kildekritik'..."
+            autocomplete="off"
+          />
+          <button id="clearSearch" type="button" class="clear-button" aria-label="Ryd søgning">
+            Ryd
+          </button>
+        </div>
+
+        <div class="stats" aria-label="Statistik">
+          <div>
+            <strong id="noteCount">0</strong>
+            <span>noter</span>
+          </div>
+          <div>
+            <strong id="categoryCount">0</strong>
+            <span>emner</span>
+          </div>
+          <div>
+            <strong id="favoriteCount">0</strong>
+            <span>favoritter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="toolbar">
+        <div>
+          <p class="toolbar-label">Filtrér efter forløb</p>
+          <div id="categoryFilters" class="filters" role="group" aria-label="Emnefiltre"></div>
+        </div>
+
+        <label class="favorites-switch">
+          <input id="favoritesOnly" type="checkbox" />
+          <span>Vis kun favoritter</span>
+        </label>
+      </div>
+
+      <div class="results-row">
+        <h2>Dine noter</h2>
+        <p id="resultsText" aria-live="polite"></p>
+      </div>
+
+      <div id="notesGrid" class="notes-grid"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <h3>Ingen noter fundet</h3>
+        <p>Prøv et andet søgeord eller fjern et filter.</p>
+        <button id="resetFilters" class="primary-button" type="button">Nulstil filtre</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Bygget som et simpelt HTML-, CSS- og JavaScript-projekt.</p>
+  </footer>
+
+  <template id="noteTemplate">
+    <article class="note-card">
+      <div class="note-card-top">
+        <div>
+          <span class="note-category"></span>
+          <h3 class="note-title"></h3>
+        </div>
+        <button class="favorite-button" type="button" aria-label="Tilføj til favoritter">
+          ☆
+        </button>
+      </div>
+
+      <p class="note-period"></p>
+      <p class="note-summary"></p>
+
+      <div class="note-tags"></div>
+
+      <button class="expand-button" type="button" aria-expanded="false">
+        <span>Åbn note</span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <div class="note-details" hidden>
+        <div class="detail-section">
+          <h4>Hovedpunkter</h4>
+          <ul class="note-points"></ul>
+        </div>
+
+        <div class="detail-section">
+          <h4>Eksamensfokus</h4>
+          <p class="note-exam"></p>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
